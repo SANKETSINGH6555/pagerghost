@@ -7,6 +7,22 @@ triage console. The screen, the chirp, and the interaction model are the
 pager; the brain is a deterministic offline triage engine emitting structured
 SBAR briefs.
 
+## Live Demo
+
+**[Launch PagerGhost Live on Vercel](https://pagerghost.vercel.app)**
+
+### 60-Second Judge Walkthrough
+
+1. **Clinical Scenarios & Piezo Chirp:** Click **`CODE STROKE`** under **SCENARIOS** to trigger a `P1-STAT` dual-tone square-wave buzzer chirp and deliver an unread alert (`NEW MSG`).
+2. **Structured SBAR Triage:** Click **`READ`** to open the expanded clinical brief (**`SITU`**, **`BKGD`**, **`ASMT`**, **`RCMD`**), use **`NEXT`** to page through sections, and click **`READ`** again (or press **`Escape`**) to return to the inbox list.
+3. **RF Dead-Zone Offline Priority Queue:** Toggle **`RF LIVE`** to **`OFF`**, queue **`ROUTINE LAB`** (`P3`) followed by **`SEPTIC SHOCK`** (`P1`), observe **`QUEUED: 2`** on the RF panel, then toggle **`RF LIVE`** back **`ON`** to see `P1-STAT` drain ahead of `P3-ROUTINE`.
+4. **POCSAG `BCH(31,21)` Self-Healing Inspector:** Click **`INSPECT`** on the pager chassis to view raw 32-bit binary/hex codewords, then toggle **`1-BIT REPAIR`** (`REPAIRED`) versus **`2-BIT CORRUPT`** (`CORRUPTED`).
+
+### Spec-Driven Architecture & Verification
+
+- **`.kiro/` Specifications:** Built end-to-end from structured requirements, design architecture, and implementation tasks inside `.kiro/`.
+- **Automated Test Suite:** **167 passing unit, property-based (`fast-check`), and integration tests** (`npx vitest --run`) verifying `BCH(31,21)` single-bit syndrome repair, SBAR triage determinism, and UI interactions.
+- 
 ## Module Layout
 
 ```
