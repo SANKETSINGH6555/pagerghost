@@ -1,0 +1,1381 @@
+/*
+ * PagerGhost — component style sheet
+ *
+ * Hardware palette (all grays/greens are fixed by the product spec):
+ *   --pg-lcd-active  : #9BBC0F  lit pixel / active
+ *   --pg-lcd-off     : #0F380F  dark pixel / off
+ *   --pg-lcd-shadow  : #8BAC0F  segment shadow / mid-green
+ *   --pg-chassis-bg  : rgba(30, 36, 40, 0.88)   translucent-slate body
+ *   --pg-bezel       : rgba(20, 24, 28, 0.95)   darker bezel ring
+ *
+ * No Tailwind dependency — all tokens live here and can be migrated to a
+ * Tailwind theme once Tailwind is added to the project.
+ */
+
+/* ─── Design tokens ──────────────────────────────────────────────────────── */
+:root {
+  --pg-lcd-active: #9bbc0f;
+  --pg-lcd-off: #0f380f;
+  --pg-lcd-shadow: #8bac0f;
+  --pg-chassis-bg: rgba(30, 36, 40, 0.88);
+  --pg-bezel: rgba(20, 24, 28, 0.95);
+  --pg-backlight-tint: rgba(155, 188, 15, 0.08);
+  --pg-backlight-glow: rgba(155, 188, 15, 0.18);
+}
+
+/* ─── PagerBody ──────────────────────────────────────────────────────────── */
+
+.pager-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 320px;
+  min-height: 520px;
+  background: var(--pg-chassis-bg);
+  border-radius: 24px 24px 32px 32px;
+  border: 2px solid rgba(80, 90, 70, 0.4);
+  box-shadow:
+    0 0 0 4px var(--pg-bezel),
+    0 8px 32px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  /* Translucent-slate: the dark background shows through slightly */
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  padding: 20px 18px 18px;
+  font-family: inherit;
+  color: var(--pg-lcd-active);
+  user-select: none;
+}
+
+/* Top status bar: brand + model number */
+.pager-body__header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 4px 10px;
+  border-bottom: 1px solid rgba(80, 90, 70, 0.3);
+}
+
+.pager-body__brand {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pg-lcd-shadow);
+  line-height: 1;
+}
+
+.pager-body__model {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(139, 172, 15, 0.55);
+  line-height: 1;
+}
+
+/* ─── LCD bezel area ─────────────────────────────────────────────────────── */
+
+.pager-body__lcd-area {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+  margin: 14px 0 10px;
+  background: var(--pg-lcd-off);
+  border-radius: 6px;
+  border: 2px solid rgba(10, 25, 10, 0.95);
+  /* Inset shadow creates the recessed-screen illusion */
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+/* Faint 1 px pixel-grid overlay — simulates LCD dot-matrix artifact */
+.pager-body__lcd-area::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 5px,
+      rgba(0, 0, 0, 0.18) 5px,
+      rgba(0, 0, 0, 0.18) 6px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 5px,
+      rgba(0, 0, 0, 0.18) 5px,
+      rgba(0, 0, 0, 0.18) 6px
+    );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Subtle green backlight bleed — always present at low opacity */
+.pager-body__lcd-area::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 40%,
+    rgba(155, 188, 15, 0.05) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Inner wrapper that children render into, sitting above the overlays */
+.pager-body__lcd-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  padding: 10px 8px;
+  box-sizing: border-box;
+}
+
+/* ─── Button grid slot ───────────────────────────────────────────────────── */
+
+.pager-body__button-grid {
+  width: 100%;
+  display: grid;
+  /* 2 × 2 main buttons + a full-width MUTE strip */
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 10px;
+  padding: 8px 4px 4px;
+}
+
+/* Rubber-pad texture strip between LCD and buttons */
+.pager-body__divider {
+  width: calc(100% + 4px);
+  height: 6px;
+  margin: 2px -2px 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(40, 50, 35, 0.9) 0px,
+    rgba(40, 50, 35, 0.9) 8px,
+    rgba(25, 32, 22, 0.9) 8px,
+    rgba(25, 32, 22, 0.9) 10px
+  );
+  border-radius: 2px;
+}
+
+/* Bottom edge label area */
+.pager-body__footer {
+  width: 100%;
+  text-align: center;
+  padding-top: 10px;
+  font-size: 7px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(139, 172, 15, 0.3);
+}
+
+/* ─── Backlight ──────────────────────────────────────────────────────────── */
+
+.backlight {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* The overlay is an absolutely-positioned pseudo-layer that tints the LCD */
+.backlight__overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  border-radius: inherit;
+  transition: opacity 150ms ease;
+}
+
+.backlight__overlay--on {
+  background: radial-gradient(
+    ellipse 90% 70% at 50% 40%,
+    var(--pg-backlight-glow) 0%,
+    var(--pg-backlight-tint) 60%,
+    transparent 100%
+  );
+  opacity: 1;
+  /* Soft vignette-style green bleed at the edges */
+  box-shadow: inset 0 0 20px rgba(155, 188, 15, 0.12);
+}
+
+.backlight__overlay--off {
+  opacity: 0;
+}
+
+/* ─── LCD text defaults ───────────────────────────────────────────────────── */
+
+/*
+ * All LCD text uses uppercase. The dot-matrix look is achieved via
+ * monospace + letter-spacing. Actual dot-matrix font rendering lives in
+ * DotMatrixLcd.tsx; these are baseline fallbacks.
+ */
+.lcd-text {
+  display: block;
+  color: var(--pg-lcd-active);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+/* Ghost/off-pixel effect — very faint duplicate line offset by 1px */
+.lcd-text::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  color: rgba(139, 172, 15, 0.08);
+  pointer-events: none;
+}
+
+/* ─── Utility ─────────────────────────────────────────────────────────────── */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── PagerButton ─────────────────────────────────────────────────────────── */
+
+/*
+ * Tactile rubber-pad button with pressed / released visual states.
+ * All animation is CSS-only (transition on transform + box-shadow).
+ * JavaScript only toggles the .pager-btn--pressed / --released classes
+ * via React state; no inline style animation.
+ *
+ * Token usage:
+ *   --pg-lcd-active  (#9BBC0F) — label colour, focus ring, active dot
+ *   --pg-lcd-off     (#0F380F) — dark surface base tint
+ *   --pg-lcd-shadow  (#8BAC0F) — pressed-state label dim
+ */
+
+.pager-btn {
+  /* Layout */
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 60px;
+  padding: 8px 10px 7px;
+  box-sizing: border-box;
+
+  /* Rubberized dark surface */
+  background: linear-gradient(
+    160deg,
+    rgba(45, 54, 48, 0.98) 0%,
+    rgba(28, 34, 30, 0.98) 100%
+  );
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+
+  /* Released / raised default state */
+  box-shadow:
+    0 4px 0 rgba(10, 14, 10, 0.95),
+    0 6px 12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  transform: translateY(0);
+
+  /* Smooth press transition */
+  transition:
+    transform 60ms ease,
+    box-shadow 60ms ease,
+    background 60ms ease;
+
+  /* Reset browser button defaults */
+  outline: none;
+  font-family: inherit;
+  color: var(--pg-lcd-active);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Released state (explicit, matches default above) ───────────────────── */
+.pager-btn--released {
+  transform: translateY(0);
+  box-shadow:
+    0 4px 0 rgba(10, 14, 10, 0.95),
+    0 6px 12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* ── Pressed state ───────────────────────────────────────────────────────── */
+.pager-btn--pressed {
+  transform: translateY(2px);
+  box-shadow:
+    0 2px 0 rgba(10, 14, 10, 0.95),
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 2px 4px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(0, 0, 0, 0.3);
+  background: linear-gradient(
+    160deg,
+    rgba(28, 34, 30, 0.98) 0%,
+    rgba(20, 26, 22, 0.98) 100%
+  );
+}
+
+/* ── Variants ────────────────────────────────────────────────────────────── */
+
+/* Default and mute share the same surface; mute adds an indicator dot */
+.pager-btn--default,
+.pager-btn--mute {
+  /* inherits base styles */
+}
+
+/* Danger (ESCALATE) — very subtle red tint under the dark surface */
+.pager-btn--danger {
+  background: linear-gradient(
+    160deg,
+    rgba(60, 30, 30, 0.98) 0%,
+    rgba(38, 18, 18, 0.98) 100%
+  );
+}
+
+.pager-btn--danger.pager-btn--pressed {
+  background: linear-gradient(
+    160deg,
+    rgba(38, 18, 18, 0.98) 0%,
+    rgba(28, 12, 12, 0.98) 100%
+  );
+}
+
+/* ── Focus-visible ring (LCD green, keyboard-only) ───────────────────────── */
+.pager-btn:focus-visible {
+  outline: 2px solid var(--pg-lcd-active);
+  outline-offset: 2px;
+}
+
+/* ── Disabled ────────────────────────────────────────────────────────────── */
+.pager-btn--disabled,
+.pager-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Active indicator dot (e.g. MUTE when on) ───────────────────────────── */
+.pager-btn__indicator {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pg-lcd-active);
+  /* Soft glow so it reads against the dark surface */
+  box-shadow: 0 0 4px var(--pg-lcd-active);
+  flex-shrink: 0;
+}
+
+/* ── Label ───────────────────────────────────────────────────────────────── */
+.pager-btn__label {
+  display: block;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pg-lcd-active);
+  line-height: 1;
+  /* Prevent label shift when indicator dot appears */
+  white-space: nowrap;
+}
+
+/* Dim label slightly when pressed */
+.pager-btn--pressed .pager-btn__label {
+  color: var(--pg-lcd-shadow);
+}
+
+/* Dim label when active (muted state) to show it's engaged */
+.pager-btn--active .pager-btn__label {
+  color: var(--pg-lcd-shadow);
+}
+
+/* ── Full-width MUTE strip (spans both columns) ──────────────────────────── */
+/*
+ * When placed inside the .pager-body__button-grid with class
+ * .pager-btn--full-width the button spans both columns.
+ * The MUTE button uses this layout.
+ */
+.pager-btn--full-width {
+  grid-column: 1 / -1;
+}
+
+/* ─── DotMatrixLcd ───────────────────────────────────────────────────────── */
+
+/*
+ * Outer wrapper — fills whatever space PagerBody gives it.
+ * tabIndex is set in JSX so keyboard focus is possible.
+ */
+.dot-matrix-lcd {
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  outline: none; /* Focus ring drawn by :focus-visible below */
+}
+
+.dot-matrix-lcd:focus-visible {
+  outline: 2px solid var(--pg-lcd-shadow);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Screen containers ──────────────────────────────────────────────────── */
+
+.lcd-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0;
+  padding: 0;
+}
+
+/* ─── LCD lines ──────────────────────────────────────────────────────────── */
+
+/*
+ * Each line uses the base .lcd-text class (defined above) plus modifiers.
+ * We override display to make rows block-level.
+ */
+.lcd-line {
+  display: block;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  color: var(--pg-lcd-active);
+  text-transform: uppercase;
+  white-space: pre;        /* preserve any intentional padding / alignment */
+  overflow: hidden;
+  text-overflow: clip;
+  position: relative;
+  padding: 0 2px;
+  /* Faint off-pixel ghost: a very subtle text-shadow offset */
+  text-shadow:
+    1px 1px 0 rgba(139, 172, 15, 0.08),
+    0   0   4px rgba(155, 188, 15, 0.14);
+}
+
+/* Active / highlighted row on the list screen */
+.lcd-line--active {
+  background: rgba(155, 188, 15, 0.18);
+  color: #9BBC0F;
+  /* Stronger glow on the selected row */
+  text-shadow:
+    1px 1px 0 rgba(139, 172, 15, 0.14),
+    0   0   8px rgba(155, 188, 15, 0.35);
+}
+
+/* Separator bars ("--------------------") */
+.lcd-line--separator {
+  color: var(--pg-lcd-shadow);
+  opacity: 0.6;
+  letter-spacing: 0.05em;
+}
+
+/* Section labels: SITU:, BKGD:, ASMT:, RCMD:, PG N/M, tier badges */
+.lcd-line--label {
+  color: var(--pg-lcd-shadow);
+  font-weight: 700;
+}
+
+/* ─── Severity tier colour accents ──────────────────────────────────────── */
+
+/*
+ * P1-STAT rows get a subtle red-shifted tint to signal urgency while
+ * staying within the product's green-only palette constraint.
+ * We use a darker, more saturated green rather than red.
+ */
+.lcd-line--p1 {
+  color: #9BBC0F;
+  text-shadow:
+    1px 1px 0 rgba(139, 172, 15, 0.2),
+    0   0  10px rgba(155, 188, 15, 0.5);
+}
+
+.lcd-line--p2 {
+  color: var(--pg-lcd-shadow);
+}
+
+.lcd-line--p3 {
+  color: rgba(139, 172, 15, 0.75);
+}
+
+/* ─── NEW MSG badge ──────────────────────────────────────────────────────── */
+
+/*
+ * "NEW MSG" and unread count label use a blink animation.
+ * Animation is opt-in via the .lcd-blink class to avoid applying it
+ * globally to every header line.
+ */
+@keyframes lcd-blink {
+  0%,  100% { opacity: 1; }
+  50%        { opacity: 0.25; }
+}
+
+.lcd-blink {
+  animation: lcd-blink 1s step-end infinite;
+}
+
+/* ─── ScenarioLibrary ────────────────────────────────────────────────────── */
+
+.scenario-library {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.scenario-library__label {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  padding: 0 2px 2px;
+  border-bottom: 1px solid rgba(139, 172, 15, 0.25);
+  margin-bottom: 2px;
+}
+
+/* 2×2 grid of scenario buttons */
+.scenario-library__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+/* ─── CustomInput ────────────────────────────────────────────────────────── */
+
+.custom-input {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.custom-input__label {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  padding: 0 2px 2px;
+  border-bottom: 1px solid rgba(139, 172, 15, 0.25);
+  margin-bottom: 2px;
+}
+
+/* Input + send button on one row */
+.custom-input__row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+.custom-input__field {
+  flex: 1 1 0;
+  min-width: 0;
+  background: rgba(10, 20, 10, 0.92);
+  border: 1px solid var(--pg-lcd-active);
+  border-radius: 4px;
+  color: var(--pg-lcd-active);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  outline: none;
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.7),
+    0 0 0 0 transparent;
+  transition: box-shadow 100ms ease;
+  caret-color: var(--pg-lcd-active);
+  /* Placeholder colour */
+  color: var(--pg-lcd-active);
+}
+
+.custom-input__field::placeholder {
+  color: rgba(139, 172, 15, 0.35);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.custom-input__field:focus {
+  outline: none;
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.7),
+    0 0 0 2px var(--pg-lcd-active);
+}
+
+/* Show a red-shifted glow when aria-invalid is true */
+.custom-input__field[aria-invalid='true'] {
+  border-color: var(--pg-lcd-shadow);
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.7),
+    0 0 0 2px rgba(139, 172, 15, 0.5);
+}
+
+/* Error line — blinks once to draw attention */
+.custom-input__error {
+  color: var(--pg-lcd-shadow);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  animation: lcd-blink 0.8s step-end 2;
+  padding: 0 2px;
+}
+
+/* ─── RfToggle ───────────────────────────────────────────────────────────── */
+
+/*
+ * "Basement RF Dead-Zone" hardware toggle.
+ *
+ * Token usage:
+ *   --pg-lcd-active  (#9BBC0F)  — online indicator, signal bars, ON label
+ *   --pg-lcd-off     (#0F380F)  — lever track background
+ *   --pg-lcd-shadow  (#8BAC0F)  — dim text, track border
+ *
+ * Offline colours (amber/red-shift) are defined locally — they are the
+ * only deliberate deviation from the green-only LCD palette, used here to
+ * signal RF failure at a glance without introducing a persistent hue.
+ */
+
+:root {
+  --pg-rf-dead-amber : #c8880a;   /* offline indicator dot */
+  --pg-rf-dead-dim   : #7a5208;   /* offline label dim     */
+  --pg-rf-track-on   : rgba(155, 188, 15, 0.22);
+  --pg-rf-track-off  : rgba(40, 24, 8, 0.70);
+}
+
+/* ── Outer wrapper ─────────────────────────────────────────────────────── */
+
+.rf-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 10px;
+  background: rgba(20, 26, 20, 0.70);
+  border: 1px solid rgba(80, 90, 70, 0.35);
+  border-radius: 8px;
+  /* Subtle inset look matching the pager body style */
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.5);
+  user-select: none;
+}
+
+/* Online variant: faint green border glow */
+.rf-toggle--online {
+  border-color: rgba(155, 188, 15, 0.30);
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.5),
+    0 0 6px rgba(155, 188, 15, 0.08);
+}
+
+/* Offline variant: faint amber border glow */
+.rf-toggle--offline {
+  border-color: rgba(200, 136, 10, 0.35);
+  box-shadow:
+    inset 0 1px 4px rgba(0, 0, 0, 0.5),
+    0 0 6px rgba(200, 136, 10, 0.10);
+}
+
+/* ── Status row ────────────────────────────────────────────────────────── */
+
+.rf-toggle__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Indicator dot ──────────────────────────────────────────────────────── */
+
+.rf-toggle__indicator {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+.rf-toggle__indicator--live {
+  background: var(--pg-lcd-active);
+  box-shadow: 0 0 5px var(--pg-lcd-active), 0 0 10px rgba(155, 188, 15, 0.4);
+}
+
+.rf-toggle__indicator--dead {
+  background: var(--pg-rf-dead-amber);
+  box-shadow: 0 0 5px var(--pg-rf-dead-amber), 0 0 10px rgba(200, 136, 10, 0.4);
+  /* Slow pulse to draw attention */
+  animation: rf-dead-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes rf-dead-pulse {
+  0%,  100% { opacity: 1; }
+  50%        { opacity: 0.45; }
+}
+
+/* ── Status label ──────────────────────────────────────────────────────── */
+
+.rf-toggle__label {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: color 180ms ease;
+}
+
+.rf-toggle--online  .rf-toggle__label { color: var(--pg-lcd-active); }
+.rf-toggle--offline .rf-toggle__label { color: var(--pg-rf-dead-amber); }
+
+/* ── Queued frame count ────────────────────────────────────────────────── */
+
+.rf-toggle__queue-count {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pg-rf-dead-amber);
+  opacity: 0.85;
+  line-height: 1;
+  /* Subtle blink to call attention to pending frames */
+  animation: lcd-blink 1.2s step-end infinite;
+}
+
+/* ── Signal bars ────────────────────────────────────────────────────────── */
+
+/*
+ * Three vertical bars of increasing height.
+ * When active they animate upward in a staggered wave; when inactive they
+ * shrink to minimal height and lose colour.
+ */
+
+.rf-signal-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.rf-signal-bars__bar {
+  display: inline-block;
+  width: 3px;
+  border-radius: 1px;
+  background: rgba(139, 172, 15, 0.25);
+  transition: height 200ms ease, background 200ms ease, opacity 200ms ease;
+}
+
+/* Bar heights when inactive */
+.rf-signal-bars__bar--1 { height: 3px; }
+.rf-signal-bars__bar--2 { height: 5px; }
+.rf-signal-bars__bar--3 { height: 8px; }
+
+/* Bar heights and colour when active */
+.rf-signal-bars--active .rf-signal-bars__bar { background: var(--pg-lcd-active); }
+.rf-signal-bars--active .rf-signal-bars__bar--1 { height: 4px; }
+.rf-signal-bars--active .rf-signal-bars__bar--2 { height: 7px; }
+.rf-signal-bars--active .rf-signal-bars__bar--3 { height: 10px; }
+
+/* Staggered wave animation on the active bars */
+.rf-signal-bars--active .rf-signal-bars__bar--1 {
+  animation: rf-bar-wave 1.1s ease-in-out 0.0s infinite alternate;
+}
+.rf-signal-bars--active .rf-signal-bars__bar--2 {
+  animation: rf-bar-wave 1.1s ease-in-out 0.2s infinite alternate;
+}
+.rf-signal-bars--active .rf-signal-bars__bar--3 {
+  animation: rf-bar-wave 1.1s ease-in-out 0.4s infinite alternate;
+}
+
+@keyframes rf-bar-wave {
+  from { opacity: 0.6; }
+  to   { opacity: 1.0; }
+}
+
+/* ── Toggle lever button ────────────────────────────────────────────────── */
+
+/*
+ * Physical-looking rocker switch.
+ * The track is a rounded pill; the thumb slides left (OFF) or right (ON).
+ * The whole button has a raised look matching PagerButton aesthetics.
+ */
+
+.rf-toggle__lever {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  background: linear-gradient(
+    160deg,
+    rgba(45, 54, 48, 0.98) 0%,
+    rgba(28, 34, 30, 0.98) 100%
+  );
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+  font-family: inherit;
+
+  /* Raised look */
+  box-shadow:
+    0 3px 0 rgba(10, 14, 10, 0.95),
+    0 5px 10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  transform: translateY(0);
+  transition:
+    transform 60ms ease,
+    box-shadow 60ms ease,
+    background 60ms ease;
+
+  /* Full width of the toggle container */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Focus ring */
+.rf-toggle__lever:focus-visible {
+  outline: 2px solid var(--pg-lcd-active);
+  outline-offset: 2px;
+}
+
+/* Pressed state */
+.rf-toggle__lever--pressed {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 rgba(10, 14, 10, 0.95),
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(
+    160deg,
+    rgba(28, 34, 30, 0.98) 0%,
+    rgba(20, 26, 22, 0.98) 100%
+  );
+}
+
+/* ── Track + sliding thumb ─────────────────────────────────────────────── */
+
+.rf-toggle__lever-track {
+  position: relative;
+  display: inline-block;
+  width: 32px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--pg-rf-track-off);
+  border: 1px solid rgba(80, 90, 70, 0.4);
+  flex-shrink: 0;
+  transition: background 200ms ease;
+}
+
+.rf-toggle__lever--on .rf-toggle__lever-track {
+  background: var(--pg-rf-track-on);
+  border-color: rgba(155, 188, 15, 0.35);
+}
+
+.rf-toggle__lever-thumb {
+  position: absolute;
+  top: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(80, 90, 70, 0.9);
+  /* Slide right when ON */
+  left: 2px;
+  transition: left 200ms ease, background 200ms ease, box-shadow 200ms ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.rf-toggle__lever--on .rf-toggle__lever-thumb {
+  left: 20px;
+  background: var(--pg-lcd-active);
+  box-shadow: 0 0 4px rgba(155, 188, 15, 0.5), 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Lever ON / OFF label ───────────────────────────────────────────────── */
+
+.rf-toggle__lever-label {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: color 180ms ease;
+}
+
+.rf-toggle__lever--on  .rf-toggle__lever-label { color: var(--pg-lcd-active); }
+.rf-toggle__lever--off .rf-toggle__lever-label { color: rgba(139, 172, 15, 0.45); }
+
+/* ─── BitstreamInspector ─────────────────────────────────────────────────── */
+
+/*
+ * The inspector is a separate panel rendered alongside the pager body.
+ * It uses the same CSS custom properties as the pager chassis so the two
+ * panels share the same palette without coupling class names.
+ *
+ * Layout: a narrow vertical panel with a header, control row, separator,
+ * scrollable codeword table, and a summary footer line.
+ */
+
+.bitstream-inspector {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 560px;
+  background: var(--pg-chassis-bg);
+  border-radius: 10px;
+  border: 1px solid rgba(80, 90, 70, 0.35);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  padding: 12px 14px 14px;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  color: var(--pg-lcd-active);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+
+.bsi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(80, 90, 70, 0.3);
+}
+
+.bsi-title {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--pg-lcd-active);
+}
+
+.bsi-msg-id {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--pg-lcd-shadow);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* ── Empty state ─────────────────────────────────────────────────────────── */
+
+.bsi-empty {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--pg-lcd-shadow);
+  letter-spacing: 0.12em;
+}
+
+/* ── Mode selector controls ──────────────────────────────────────────────── */
+
+.bsi-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bsi-controls__label {
+  color: var(--pg-lcd-shadow);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  flex-shrink: 0;
+}
+
+.bsi-mode-buttons {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bsi-mode-btn {
+  /* Reset */
+  appearance: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+
+  /* Layout */
+  padding: 4px 8px;
+  border-radius: 4px;
+
+  /* Inactive surface */
+  background: rgba(28, 36, 28, 0.9);
+  color: var(--pg-lcd-shadow);
+  border: 1px solid rgba(80, 90, 70, 0.4);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+
+  transition: background 80ms ease, color 80ms ease, box-shadow 80ms ease;
+}
+
+.bsi-mode-btn:hover {
+  background: rgba(45, 55, 40, 0.95);
+  color: var(--pg-lcd-active);
+}
+
+/* Active (selected) mode button */
+.bsi-mode-btn--active {
+  background: rgba(155, 188, 15, 0.14);
+  color: var(--pg-lcd-active);
+  border-color: var(--pg-lcd-active);
+  box-shadow:
+    0 0 6px rgba(155, 188, 15, 0.25),
+    inset 0 1px 0 rgba(155, 188, 15, 0.08);
+}
+
+.bsi-mode-btn:focus-visible {
+  outline: 2px solid var(--pg-lcd-active);
+  outline-offset: 2px;
+}
+
+/* ── Bit-flip controls ───────────────────────────────────────────────────── */
+
+.bsi-flip-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 4px 0;
+}
+
+/* Two-selector row (2-bit mode): stacks the pair labels side by side */
+.bsi-flip-controls--two {
+  gap: 16px;
+}
+
+.bsi-flip-pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bsi-flip-label {
+  color: var(--pg-lcd-shadow);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.bsi-flip-input {
+  /* Reset */
+  appearance: textfield;
+  -moz-appearance: textfield;
+  border: none;
+  outline: none;
+
+  /* Surface */
+  width: 44px;
+  padding: 3px 5px;
+  background: rgba(10, 20, 10, 0.85);
+  border: 1px solid rgba(80, 90, 70, 0.4);
+  border-radius: 3px;
+  color: var(--pg-lcd-active);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.bsi-flip-input:focus {
+  border-color: var(--pg-lcd-active);
+  box-shadow: 0 0 4px rgba(155, 188, 15, 0.25);
+  outline: none;
+}
+
+/* Spin-button chrome hidden in Webkit */
+.bsi-flip-input::-webkit-outer-spin-button,
+.bsi-flip-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Range slider */
+.bsi-flip-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 120px;
+  height: 4px;
+  background: rgba(80, 90, 70, 0.4);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.bsi-flip-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pg-lcd-active);
+  box-shadow: 0 0 4px rgba(155, 188, 15, 0.4);
+  cursor: pointer;
+}
+
+.bsi-flip-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pg-lcd-active);
+  border: none;
+  box-shadow: 0 0 4px rgba(155, 188, 15, 0.4);
+  cursor: pointer;
+}
+
+.bsi-flip-range:focus-visible {
+  outline: 2px solid var(--pg-lcd-active);
+  outline-offset: 3px;
+}
+
+/* ── Separator bar ───────────────────────────────────────────────────────── */
+
+.bsi-sep {
+  color: var(--pg-lcd-shadow);
+  opacity: 0.5;
+  letter-spacing: 0.05em;
+  user-select: none;
+}
+
+/* ── Codeword table ──────────────────────────────────────────────────────── */
+
+.bsi-table {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  /* Scroll when many codewords overflow the panel height */
+  max-height: 320px;
+  overflow-y: auto;
+  /* Thin custom scrollbar to match the chassis palette */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 172, 15, 0.35) rgba(10, 20, 10, 0.5);
+}
+
+.bsi-table::-webkit-scrollbar {
+  width: 5px;
+}
+
+.bsi-table::-webkit-scrollbar-track {
+  background: rgba(10, 20, 10, 0.5);
+  border-radius: 2px;
+}
+
+.bsi-table::-webkit-scrollbar-thumb {
+  background: rgba(139, 172, 15, 0.35);
+  border-radius: 2px;
+}
+
+/* ── Column header row ───────────────────────────────────────────────────── */
+
+.bsi-table-header {
+  display: grid;
+  grid-template-columns: 24px 1fr 90px 100px;
+  gap: 6px;
+  padding: 2px 4px 4px;
+  border-bottom: 1px solid rgba(80, 90, 70, 0.3);
+}
+
+.bsi-table-header .lcd-text {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--pg-lcd-shadow);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ── Data rows ───────────────────────────────────────────────────────────── */
+
+.bsi-table-row {
+  display: grid;
+  grid-template-columns: 24px 1fr 90px 100px;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: 3px;
+  transition: background 80ms ease;
+}
+
+.bsi-table-row:hover {
+  background: rgba(155, 188, 15, 0.06);
+}
+
+/* Clean: default green */
+.bsi-col-idx,
+.bsi-col-binary,
+.bsi-col-hex {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--pg-lcd-active);
+  text-transform: uppercase;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.bsi-col-binary {
+  /* Binary string is wide — allow it to shrink with the grid */
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.bsi-col-hex {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+/* ── Status badges ───────────────────────────────────────────────────────── */
+
+.bsi-status-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--pg-lcd-shadow);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  text-transform: uppercase;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* REPAIRED: brighter green accent */
+.bsi-status-badge--repaired {
+  color: var(--pg-lcd-active);
+  background: rgba(155, 188, 15, 0.12);
+  box-shadow: 0 0 4px rgba(155, 188, 15, 0.2);
+  text-shadow: 0 0 6px rgba(155, 188, 15, 0.4);
+}
+
+/* Row-level highlight for repaired codewords */
+.bsi-table-row--repaired {
+  background: rgba(155, 188, 15, 0.05);
+}
+
+/* CORRUPTED: darker, slightly red-tinted (staying within the green-only constraint) */
+.bsi-status-badge--corrupted {
+  color: rgba(155, 188, 15, 0.45);
+  background: rgba(10, 24, 10, 0.5);
+  border: 1px solid rgba(80, 90, 70, 0.4);
+  opacity: 0.75;
+}
+
+/* Row-level dim for corrupted codewords */
+.bsi-table-row--corrupted .bsi-col-binary,
+.bsi-table-row--corrupted .bsi-col-hex {
+  opacity: 0.45;
+}
+
+/* ── Empty table message ─────────────────────────────────────────────────── */
+
+.bsi-table-empty {
+  padding: 12px 4px;
+  color: var(--pg-lcd-shadow);
+  letter-spacing: 0.1em;
+}
+
+/* ── Footer summary line ─────────────────────────────────────────────────── */
+
+.bsi-footer {
+  padding-top: 6px;
+  border-top: 1px solid rgba(80, 90, 70, 0.25);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--pg-lcd-shadow);
+  text-transform: uppercase;
+}
+
+/* ─── App shell layout ───────────────────────────────────────────────────── */
+
+/*
+ * .pager-app — root wrapper for the whole application.
+ * .pager-layout — two-column flex: pager body left, side panel right.
+ *
+ * On narrow viewports (≤ 680 px) the columns stack vertically.
+ */
+
+.pager-app {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  background: rgba(10, 14, 12, 0.96);
+}
+
+.pager-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  max-width: 820px;
+}
+
+/* The pager chassis stays at its fixed 320 px width */
+.pager-layout__body {
+  flex-shrink: 0;
+}
+
+/* Side panel: scenarios, custom input, RF toggle */
+.pager-layout__panel {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 4px;
+}
+
+/* Narrow viewports: stack vertically */
+@media (max-width: 680px) {
+  .pager-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pager-layout__panel {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* ─── LCD error screen (PagerErrorBoundary fallback) ────────────────────── */
+
+.lcd-error-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+}

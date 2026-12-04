@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "PBT on Save",
+      "trigger": "PostFileSave",
+      "description": "Runs property-based tests on every save of protocol, triage, or storage modules",
+      "matcher": "src/(protocol|triage|storage)/.*\\.ts$",
+      "disabled": true,
+      "action": {
+        "type": "command",
+        "command": "npx vitest run",
+        "timeout": 120
+      }
+    }
+  ]
+}

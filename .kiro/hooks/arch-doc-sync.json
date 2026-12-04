@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Arch Doc Sync",
+      "trigger": "PostTaskExec",
+      "description": "After a spec task completes, prompts Kiro to sync README.md with the implemented changes.",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec task just completed. Update README.md to stay in sync: add or revise the section covering the feature just implemented (module layout under src/, new components, protocol/triage/storage behavior), keeping the 1990s pager tone. Verify documented commands (install, dev, test) still match package.json."
+      }
+    }
+  ]
+}

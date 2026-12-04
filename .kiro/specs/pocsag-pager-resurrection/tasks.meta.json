@@ -1,0 +1,315 @@
+{
+  "pbtResults": {
+    "6.3 Write property test for queue drain order and dedup (optional) *": {
+      "status": "not_run",
+      "failingExample": "Not executed in this environment — shell/terminal commands are disabled (conpty broken); user must run `npx vitest run` externally to execute tests/storage/queueDrain.spec.ts.",
+      "lastRunTimestamp": 1796220433736
+    }
+  },
+  "executionHistory": {
+    "1. Scaffold project (Vite + React + TypeScript + Vitest + fast-check)": [
+      {
+        "executionId": "dbedf54d-1a49-4dba-be59-382654ee01ca",
+        "chatSessionId": "sess_05f1309f-5818-4284-b4d2-46d1a8372d9c",
+        "timestamp": 1796200820102
+      }
+    ],
+    "2.1 Implement codeword bit layout, BCH(31,21) check bits, and even parity": [
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796204448326
+      },
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796205637293
+      }
+    ],
+    "2.2 Implement 7-bit ASCII packing and message encoding": [
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796204448525
+      },
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796206113557
+      }
+    ],
+    "2.3 Implement decoding, syndrome table, and `repairCodeword()`": [
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796206135552
+      },
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796206440653
+      }
+    ],
+    "2.4 Write property test for encoding round trip (optional) *": [
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796206459087
+      },
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796206690734
+      }
+    ],
+    "2.5 Write property test for single-bit self-healing (optional) *": [
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796206459257
+      },
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796206690933
+      }
+    ],
+    "2.6 Write property test for two-bit corruption rejection (optional) *": [
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796206459404
+      },
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796206691045
+      }
+    ],
+    "2. Implement Protocol Codec — `src/protocol/pocsag.ts`": [
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796206691151
+      }
+    ],
+    "3. Checkpoint - Codec complete": [
+      {
+        "executionId": "06d38756-08c5-42dd-a6ee-2eaae9267d11",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796206708300
+      },
+      {
+        "executionId": "ed838b0c-51d8-45bb-8f55-8582ea8135e9",
+        "chatSessionId": "sess_4acc9c17-b68b-487f-acea-15090c106170",
+        "timestamp": 1796215998066
+      }
+    ],
+    "4. Implement Triage Engine — `src/triage/sbarEngine.ts`": [
+      {
+        "executionId": "707fee92-89d2-4847-bbcf-3ebe4f47a4f4",
+        "chatSessionId": "sess_c460e5b2-a8a1-4fa8-ac9c-41a2cfe58c65",
+        "timestamp": 1796216075834
+      },
+      {
+        "executionId": "74ec884f-d257-4ac4-a2c9-0a1356ae5b66",
+        "chatSessionId": "sess_34d5a6f2-b2c5-4c04-a489-43a826abc6ed",
+        "timestamp": 1796216793312
+      },
+      {
+        "executionId": "74ec884f-d257-4ac4-a2c9-0a1356ae5b66",
+        "chatSessionId": "sess_34d5a6f2-b2c5-4c04-a489-43a826abc6ed",
+        "timestamp": 1796216800005
+      }
+    ],
+    "5. Checkpoint - Triage engine complete": [
+      {
+        "executionId": "76b149d3-9a3f-41dc-b880-7cfd309c2205",
+        "chatSessionId": "sess_352ee527-e5f3-4ad2-80cb-298a72badc08",
+        "timestamp": 1796219441970
+      }
+    ],
+    "6. Implement Offline Queue — `src/storage/offlineQueue.ts`": [
+      {
+        "executionId": "7623b9b8-a45e-40b1-ab48-204fd6733307",
+        "chatSessionId": "sess_6c174841-47f8-49da-a3d3-b68cedb9f2b6",
+        "timestamp": 1796220140478
+      }
+    ],
+    "7. Checkpoint - Queue complete": [
+      {
+        "executionId": "835b37c2-be73-4fad-a67a-94388ff9d728",
+        "chatSessionId": "sess_5dc9a3ff-301d-45f5-84b9-7f138a4a0055",
+        "timestamp": 1796228058760
+      }
+    ],
+    "8. Implement Piezo Synth — `src/audio/piezoSynth.ts`": [
+      {
+        "executionId": "7cc22523-1e4d-481a-9abf-ec078c738099",
+        "chatSessionId": "sess_5bcde382-a08c-48e9-a924-66e153e3da80",
+        "timestamp": 1796291556891
+      },
+      {
+        "executionId": "7cc22523-1e4d-481a-9abf-ec078c738099",
+        "chatSessionId": "sess_5bcde382-a08c-48e9-a924-66e153e3da80",
+        "timestamp": 1796291631347
+      }
+    ],
+    "9. Implement state management and app shell": [
+      {
+        "executionId": "3998d2a7-2e11-48a9-830a-6a5ac2ba3b23",
+        "chatSessionId": "sess_ec389ed4-5e2d-48c9-8cef-14aed405e40a",
+        "timestamp": 1796292311065
+      },
+      {
+        "executionId": "3998d2a7-2e11-48a9-830a-6a5ac2ba3b23",
+        "chatSessionId": "sess_ec389ed4-5e2d-48c9-8cef-14aed405e40a",
+        "timestamp": 1796292996660
+      }
+    ],
+    "10.1 Implement `PagerBody.tsx` and `Backlight.tsx`": [
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796297067869
+      },
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796297384954
+      }
+    ],
+    "10.2 Implement `DotMatrixLcd.tsx`": [
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796297392115
+      },
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796297622505
+      }
+    ],
+    "10.3 Implement `PagerButton.tsx` with READ, ACK, NEXT, ESCALATE, MUTE": [
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796297397593
+      },
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796297623167
+      }
+    ],
+    "10.4 Implement `ScenarioLibrary.tsx` and `CustomInput.tsx`": [
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796297634867
+      },
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796298417216
+      }
+    ],
+    "10.5 Implement `RfToggle.tsx`": [
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796297635203
+      },
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796298416924
+      }
+    ],
+    "10.6 Implement `BitstreamInspector.tsx`": [
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796297635478
+      },
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796298417406
+      }
+    ],
+    "10.7 Write UI component tests (optional) *": [
+      {
+        "executionId": "38b588e3-5959-4e73-a590-5583557e8676",
+        "chatSessionId": "sess_7b21b59a-9bbb-498d-96bb-6f366b610666",
+        "timestamp": 1796298421895
+      },
+      {
+        "executionId": "ffab7984-07cb-408e-97f1-910946508de6",
+        "chatSessionId": "sess_f99e7f0b-ea6f-4c11-975f-b1a3c1a2842a",
+        "timestamp": 1796300388327
+      },
+      {
+        "executionId": "ffab7984-07cb-408e-97f1-910946508de6",
+        "chatSessionId": "sess_f99e7f0b-ea6f-4c11-975f-b1a3c1a2842a",
+        "timestamp": 1796300675535
+      }
+    ],
+    "10. Implement pager UI components — `src/components/`": [
+      {
+        "executionId": "ffab7984-07cb-408e-97f1-910946508de6",
+        "chatSessionId": "sess_f99e7f0b-ea6f-4c11-975f-b1a3c1a2842a",
+        "timestamp": 1796300675773
+      }
+    ],
+    "11.1 Wire scenario and custom input pipeline": [
+      {
+        "executionId": "abf3044b-b09b-42a9-a82b-3deca567213c",
+        "chatSessionId": "sess_b9b0d979-917b-4b60-8e6b-1647bff87a1e",
+        "timestamp": 1796310036186
+      },
+      {
+        "executionId": "abf3044b-b09b-42a9-a82b-3deca567213c",
+        "chatSessionId": "sess_b9b0d979-917b-4b60-8e6b-1647bff87a1e",
+        "timestamp": 1796310148798
+      }
+    ],
+    "11.2 Write integration tests (optional) *": [
+      {
+        "executionId": "abf3044b-b09b-42a9-a82b-3deca567213c",
+        "chatSessionId": "sess_b9b0d979-917b-4b60-8e6b-1647bff87a1e",
+        "timestamp": 1796310152972
+      },
+      {
+        "executionId": "abf3044b-b09b-42a9-a82b-3deca567213c",
+        "chatSessionId": "sess_b9b0d979-917b-4b60-8e6b-1647bff87a1e",
+        "timestamp": 1796310585446
+      }
+    ],
+    "11. Implement end-to-end wiring and integration": [
+      {
+        "executionId": "abf3044b-b09b-42a9-a82b-3deca567213c",
+        "chatSessionId": "sess_b9b0d979-917b-4b60-8e6b-1647bff87a1e",
+        "timestamp": 1796310585611
+      }
+    ],
+    "12. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a770d478-a71e-41f6-bb91-1171e333f3bd",
+        "chatSessionId": "sess_499da143-5dd1-45c5-ab76-8e306895a8dd",
+        "timestamp": 1796317023407
+      },
+      {
+        "executionId": "cadd34a6-9b24-48cd-aea3-a49740896373",
+        "chatSessionId": "sess_32fb56ce-e395-4734-bfd0-028d9bfd2d5b",
+        "timestamp": 1796370271503
+      },
+      {
+        "executionId": "cadd34a6-9b24-48cd-aea3-a49740896373",
+        "chatSessionId": "sess_32fb56ce-e395-4734-bfd0-028d9bfd2d5b",
+        "timestamp": 1796370476697
+      }
+    ]
+  }
+}
